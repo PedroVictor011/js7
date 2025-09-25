@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciador de Nomes</title>
+</head>
+<body>
+  <h1>Gerenciador de Nomes</h1>
+  <p>Abra o console (F12 → Console) para interagir com o programa.</p>
+
+  <script>
+    let nomes = [];
+
+    while (true) {
+      let opcao = prompt(
+        "Escolha uma opção:\n" +
+        "1 - Adicionar nome\n" +
+        "2 - Filtrar nomes por letra inicial\n" +
+        "3 - Buscar nome específico\n" +
+        "4 - Transformar nomes em maiúsculas\n" +
+        "5 - Verificar se todos têm mais de 3 caracteres\n" +
+        "6 - Sair"
+      );
+
+      if (opcao === null || opcao === "6") {
+        console.log("Encerrando o programa...");
+        break;
+      }
+
+      switch (opcao) {
+        case "1": 
+          let novoNome = prompt("Digite um nome para adicionar:");
+          if (novoNome) {
+            nomes.push(novoNome);
+            console.log("Lista atualizada:", nomes);
+          }
+          break;
+
+        case "2": 
+          if (nomes.length === 0) {
+            console.log("A lista está vazia.");
+            break;
+          }
+          let letra = prompt("Digite a letra inicial para filtrar:");
+          if (letra) {
+            let filtrados = nomes.filter(n => n.toLowerCase().startsWith(letra.toLowerCase()));
+            console.log("Nomes filtrados:", filtrados);
+          }
+          break;
+
+        case "3": 
+          if (nomes.length === 0) {
+            console.log("A lista está vazia.");
+            break;
+          }
+          let buscar = prompt("Digite o nome que deseja encontrar:");
+          let encontrado = nomes.find(n => n.toLowerCase() === buscar.toLowerCase());
+          if (encontrado) {
+            console.log(`Nome encontrado: ${encontrado}`);
+          } else {
+            con
